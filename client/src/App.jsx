@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 function App() {
 	const [dbTime, setDbTime] = useState(null);
-	const [error, setError] = useState(null);
+	// const [error, setError] = useState(null);
 
 	useEffect(() => {
 		async function fetchData() {
