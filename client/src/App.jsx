@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 function App() {
 	const [dbTime, setDbTime] = useState(null);
-	// const [error, setError] = useState(null);
+	const [error, setError] = useState(null);
 
 	useEffect(() => {
 		async function fetchData() {
@@ -13,12 +13,22 @@ function App() {
 				const dbValue = await res.json();
 				setDbTime(dbValue.db);
 			} catch (error) {
-				console.error(error.message);
+				setError(`Couldn't reach the server. Try again.`);
+				console.error(error);
 			}
 		}
 
 		fetchData();
 	}, []);
+
+	let statusText;
+	if (error !== null) {
+		statusText = <p className='text-brick'>{error}</p>;
+	} else if (dbTime === null) {
+		statusText = <p>Loading......</p>;
+	} else {
+		statusText = <p>{dbTime}</p>;
+	}
 
 	return (
 		<div>
@@ -38,8 +48,8 @@ function App() {
 					</p>
 				</div>
 
-				<div>{!dbTime ? <p>Loading.....</p> : <p>{dbTime}</p>}</div>
-				<button className='font-serif bg-terracotta px-3 py-2 my-3 rounded-sm'>
+				<div className='font-serif'>{statusText}</div>
+				<button className='text-on-accent bg-terracotta px-3 py-2 my-3 rounded-sm hover:bg-clay'>
 					Add to Shelf
 				</button>
 			</div>
