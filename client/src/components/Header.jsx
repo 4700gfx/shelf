@@ -14,7 +14,7 @@ const Header = () => {
 	return (
 		<header className='bg-surface border-b border-parchment'>
 			<div className='mx-auto max-w-content px-4 py-2 md:px-8 flex items-center justify-between'>
-				<Link to={'/'} className={`${headerClass}`}>
+				<Link to={'/'} className={headerClass}>
 					{' '}
 					Shelf{' '}
 				</Link>
