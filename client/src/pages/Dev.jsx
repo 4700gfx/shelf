@@ -1,6 +1,8 @@
 import React from 'react';
 import { useEffect, useState } from 'react';
 import Card from '../components/Card';
+import Button from '../components/Button';
+import TextField from '../components/TextField';
 
 const Dev = () => {
 	const [dbTime, setDbTime] = useState(null);
@@ -32,7 +34,34 @@ const Dev = () => {
 		statusText = <p>{dbTime}</p>;
 	}
 
-	return <Card status={statusText} />;
+	return (
+		<div>
+			<Card status={statusText} />
+			<div className='flex flex-wrap gap-3'>
+				<Button>Add to shelf</Button>
+				<Button variant='secondary'>Cancel</Button>
+				<Button variant='ghost'>Edit review</Button>
+				<Button variant='danger'>Remove from shelf</Button>
+				<Button size='sm'>Log reading</Button>
+				<Button disabled>Saving…</Button>
+			</div>
+
+			<div className='flex flex-col gap-6 mt-5'>
+				<TextField id='name' label='Display name' />
+				<TextField
+					id='email'
+					label='Email'
+					type='email'
+					hint="We'll never share it."
+				/>
+				<TextField
+					id='pages'
+					label='End page'
+					error='End page must be after start page.'
+				/>
+			</div>
+		</div>
+	);
 };
 
 export default Dev;
