@@ -1,37 +1,27 @@
-import { useEffect, useState } from 'react';
-import Card from './components/Card';
+import { Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout';
+import Landing from './pages/Landing';
+import Shelf from './pages/Shelf';
+import Search from './pages/Search';
+import BookDetail from './pages/BookDetail';
+import Stats from './pages/Stats';
+import Dev from './pages/Dev';
+import NotFound from './pages/NotFound';
 
 function App() {
-	const [dbTime, setDbTime] = useState(null);
-	const [error, setError] = useState(null);
-
-	useEffect(() => {
-		async function fetchData() {
-			try {
-				//Fetches from the API via Vite Proxy
-				const res = await fetch(`/api/health`);
-				if (!res.ok) throw new Error('API Not Connected');
-				const dbValue = await res.json();
-				setDbTime(dbValue.db);
-			} catch (error) {
-				setError(`Couldn't reach the server. Try again.`);
-				console.error(error);
-			}
-		}
-
-		fetchData();
-	}, []);
-
-	let statusText;
-	if (error !== null) {
-		statusText = <p className='text-brick'>{error}</p>;
-	} else if (dbTime === null) {
-		statusText = <p>Loading......</p>;
-	} else {
-		statusText = <p>{dbTime}</p>;
-	}
-
-	return <Card />;
+	return (
+		<Routes>
+			<Route element={<Layout />}>
+				<Route path='/' element={<Landing />} />
+				<Route path='/shelf' element={<Shelf />} />
+				<Route path='/search' element={<Search />} />
+				<Route path='/books/:id' element={<BookDetail />} />
+				<Route path='/stats' element={<Stats />} />
+				<Route path='*' element={<NotFound />} />
+				<Route path='/dev' element={<Dev />} />
+			</Route>
+		</Routes>
+	);
 }
 
 export default App;
