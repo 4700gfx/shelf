@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import Card from '../components/Card';
 import Button from '../components/Button';
 import TextField from '../components/TextField';
+import StatusBadge from '../components/StatusBadge';
+import { STATUS_ORDER } from '../lib/constants';
 
 const Dev = () => {
 	const [dbTime, setDbTime] = useState(null);
@@ -60,6 +62,10 @@ const Dev = () => {
 					error='End page must be after start page.'
 				/>
 			</div>
+
+			{STATUS_ORDER.map((code) => {
+				return <StatusBadge key={code} status={code} />;
+			})}
 		</div>
 	);
 };
