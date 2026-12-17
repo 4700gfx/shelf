@@ -5,6 +5,7 @@ import Button from '../components/Button';
 import TextField from '../components/TextField';
 import StatusBadge from '../components/StatusBadge';
 import { STATUS_ORDER } from '../lib/constants';
+import BookCover from '../components/BookCover';
 
 const Dev = () => {
 	const [dbTime, setDbTime] = useState(null);
@@ -66,6 +67,13 @@ const Dev = () => {
 			{STATUS_ORDER.map((code) => {
 				return <StatusBadge key={code} status={code} />;
 			})}
+
+			<div className='flex gap-6'>
+				<BookCover title='Dune' coverId={11481354} className='w-40' />{' '}
+				{/* your real cover_i */}
+				<BookCover title='the left hand of darkness' className='w-40' />
+				<BookCover title='' className='w-40' />
+			</div>
 		</div>
 	);
 };
