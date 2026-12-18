@@ -6,8 +6,37 @@ import TextField from '../components/TextField';
 import StatusBadge from '../components/StatusBadge';
 import { STATUS_ORDER } from '../lib/constants';
 import BookCover from '../components/BookCover';
+import ProgressBar from '../components/ProgressBar';
+import BookCard from '../components/BookCard';
 
 const Dev = () => {
+	const sampleBooks = [
+		{
+			id: 1,
+			title: 'Dune',
+			author: 'Frank Herbert',
+			coverId: 11481354,
+			firstPublished: 1965,
+			status: 'reading',
+			currentPage: 120,
+			pageCount: 412
+		},
+		{
+			id: 2,
+			title: 'The Left Hand of Darkness and a Very Long Subtitle That Goes On',
+			author: 'Ursula K. Le Guin',
+			firstPublished: 1969,
+			status: 'finished'
+		},
+		{
+			id: 3,
+			title: 'Piranesi',
+			author: 'Susanna Clarke',
+			status: 'want_to_read'
+		},
+		{ id: 4, title: 'Unknown Book' }
+	];
+
 	const [dbTime, setDbTime] = useState(null);
 	const [error, setError] = useState(null);
 
@@ -73,6 +102,26 @@ const Dev = () => {
 				{/* your real cover_i */}
 				<BookCover title='the left hand of darkness' className='w-40' />
 				<BookCover title='' className='w-40' />
+			</div>
+
+			<div className='flex flex-col gap-4 max-w-xs'>
+				<ProgressBar current={120} total={412} />
+				<ProgressBar current={300} total={300} size='lg' />
+				<ProgressBar current={450} total={400} />
+				<ProgressBar current={42} />
+			</div>
+
+			<div className='grid grid-cols-2 md:grid-col-3 xl:grid-cols-5 gap-6'>
+				{sampleBooks.map((book) => (
+					<BookCard
+						key={book.id}
+						book={book}
+						to={`/books/${book.id}`}
+						status={book.status}
+						currentPage={book.currentPage}
+						pageCount={book.pageCount}
+					/>
+				))}
 			</div>
 		</div>
 	);
