@@ -8,6 +8,8 @@ import { STATUS_ORDER } from '../lib/constants';
 import BookCover from '../components/BookCover';
 import ProgressBar from '../components/ProgressBar';
 import BookCard from '../components/BookCard';
+import EmptyState from '../components/EmptyState';
+import { Search, BarChart3 } from 'lucide-react';
 
 const Dev = () => {
 	const sampleBooks = [
@@ -120,8 +122,23 @@ const Dev = () => {
 						status={book.status}
 						currentPage={book.currentPage}
 						pageCount={book.pageCount}
+						action={<Button size='sm'> Add to Shelf</Button>}
 					/>
 				))}
+			</div>
+
+			<div>
+				<EmptyState
+					title='No books here yet'
+					body='Find your next read.'
+					action={<Button>Search for a book</Button>}
+				/>
+				<EmptyState icon={Search} title='No books found for "xyz"' />
+				<EmptyState
+					icon={BarChart3}
+					title='No stats yet'
+					body='Log a reading session to see your stats grow.'
+				/>
 			</div>
 		</div>
 	);
