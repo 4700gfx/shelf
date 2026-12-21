@@ -3,8 +3,17 @@ import BookCover from './BookCover';
 import StatusBadge from './StatusBadge';
 import ProgressBar from './ProgressBar';
 import { Link } from 'react-router-dom';
+import StarRating from './StarRating';
 
-const BookCard = ({ book, to, status, currentPage, pageCount, action }) => {
+const BookCard = ({
+	book,
+	to,
+	status,
+	currentPage,
+	pageCount,
+	rating,
+	action
+}) => {
 	const meta = [book.author, book.firstPublished].filter(Boolean).join('  ·  ');
 
 	return (
@@ -27,6 +36,13 @@ const BookCard = ({ book, to, status, currentPage, pageCount, action }) => {
 					<ProgressBar current={currentPage} total={pageCount} />
 				)}
 			</Link>
+
+			{status === 'finished' && rating ? (
+				<StarRating value={rating} size='sm' />
+			) : (
+				<StarRating value={0} size='sm' />
+			)}
+
 			{action}
 		</article>
 	);

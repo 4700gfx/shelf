@@ -10,8 +10,13 @@ import ProgressBar from '../components/ProgressBar';
 import BookCard from '../components/BookCard';
 import EmptyState from '../components/EmptyState';
 import { Search, BarChart3 } from 'lucide-react';
+import StarRating from '../components/StarRating';
+import StatusTabs from '../components/StatusTabs';
 
 const Dev = () => {
+	const [rating, setRating] = useState(0);
+	const [tab, setTab] = useState('reading');
+
 	const sampleBooks = [
 		{
 			id: 1,
@@ -79,7 +84,6 @@ const Dev = () => {
 				<Button size='sm'>Log reading</Button>
 				<Button disabled>Saving…</Button>
 			</div>
-
 			<div className='flex flex-col gap-6 mt-5'>
 				<TextField id='name' label='Display name' />
 				<TextField
@@ -94,25 +98,21 @@ const Dev = () => {
 					error='End page must be after start page.'
 				/>
 			</div>
-
 			{STATUS_ORDER.map((code) => {
 				return <StatusBadge key={code} status={code} />;
 			})}
-
 			<div className='flex gap-6'>
 				<BookCover title='Dune' coverId={11481354} className='w-40' />{' '}
 				{/* your real cover_i */}
 				<BookCover title='the left hand of darkness' className='w-40' />
 				<BookCover title='' className='w-40' />
 			</div>
-
 			<div className='flex flex-col gap-4 max-w-xs'>
 				<ProgressBar current={120} total={412} />
 				<ProgressBar current={300} total={300} size='lg' />
 				<ProgressBar current={450} total={400} />
 				<ProgressBar current={42} />
 			</div>
-
 			<div className='grid grid-cols-2 md:grid-col-3 xl:grid-cols-5 gap-6'>
 				{sampleBooks.map((book) => (
 					<BookCard
@@ -126,7 +126,6 @@ const Dev = () => {
 					/>
 				))}
 			</div>
-
 			<div>
 				<EmptyState
 					title='No books here yet'
@@ -140,6 +139,21 @@ const Dev = () => {
 					body='Log a reading session to see your stats grow.'
 				/>
 			</div>
+			<div className='flex flex-col gap-3'>
+				<StarRating value={rating} onChange={setRating} name='test-rating' />
+				<p>You picked: {rating}</p>
+			</div>
+			<StatusTabs
+				value={tab}
+				onChange={setTab}
+				counts={{
+					reading: 3,
+					want_to_read: 12,
+					finished: 8,
+					did_not_finish: 1
+				}}
+			/>
+			<p>Selected: {tab}</p>
 		</div>
 	);
 };
