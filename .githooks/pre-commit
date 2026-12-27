@@ -1,0 +1,19 @@
+#!/bin/sh
+# Blocks commits that include .env files or anything that looks like a secret.
+
+staged_env=$(git diff --cached --name-only --diff-filter=ACM | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$')
+if [ -n "$staged_env" ]; then
+  echo "pre-commit: refusing to commit env files:"
+  echo "$staged_env" | sed 's/^/  /'
+  echo "Unstage them with: git rm --cached <file>"
+  exit 1
+fi
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --staged --no-banner --redact || {
+    echo "pre-commit: gitleaks found a possible secret. Remove it before committing."
+    exit 1
+  }
+else
+  echo "pre-commit: gitleaks not installed, skipping secret scan (brew install gitleaks)"
+fi
