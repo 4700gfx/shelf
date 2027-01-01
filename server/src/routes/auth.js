@@ -15,6 +15,7 @@ router.post('/signup', async (req, res, next) => {
 		const displayName = (req.body.displayName ?? '').trim();
 		const password = req.body.password ?? '';
 
+		//
 		if (!EMAIL_PATTERN.test(email)) {
 			throw new HttpError(400, 'invalid_email', 'Enter a valid email address.');
 		}
@@ -90,7 +91,7 @@ router.post('/login', async (req, res, next) => {
 			);
 		}
 
-		const matches = await bcrypt.compare(password, found.password);
+		const matches = await bcrypt.compare(password, found.password_hash);
 
 		if (!matches) {
 			throw new HttpError(
@@ -100,7 +101,7 @@ router.post('/login', async (req, res, next) => {
 			);
 		}
 
-		req.session.userId = found.userId;
+		req.session.userId = found.id;
 
 		const user = {
 			id: found.id,
@@ -115,5 +116,12 @@ router.post('/login', async (req, res, next) => {
 });
 
 //Sign Out Route
+router.post('/logout', (req, res, next) => {
+	req.session.destroy((err) => {
+		if (err) return next(err);
+		res.clearCookie('connect.sid');
+		res.status(204).end();
+	});
+});
 
 export default router;
